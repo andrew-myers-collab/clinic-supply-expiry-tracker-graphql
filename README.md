@@ -1,5 +1,7 @@
 # clinic-supply-expiry-tracker-graphql
 
+[![ci](https://github.com/andrew-myers-collab/clinic-supply-expiry-tracker-graphql/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/clinic-supply-expiry-tracker-graphql/actions/workflows/ci.yml)
+
 A GraphQL port of the Python tool `clinic-supply-expiry-tracker`.
 
 A free clinic holds donated and bought supplies with expiry dates. Expired items stay on shelves, and newer lots get used first by mistake. This tool records supply lots with their expiry dates, lists what is expired or expiring, and gives a use-first order for each item. Here the interface is a GraphQL schema (`schema.graphql`) with Node 22 resolvers and one JSON store file. The rules, rule IDs (CSE001 to CSE014), text output, and exit codes are the same as the original.
