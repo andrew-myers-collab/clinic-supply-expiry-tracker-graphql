@@ -1,0 +1,661 @@
+[
+  {
+    "op": "importCsv",
+    "data": {
+      "loaded": 38,
+      "skipped": 1,
+      "errors": [
+        {
+          "line": 21,
+          "code": "CSE004",
+          "message": "'2026-02-30' is not a real calendar date. Write it as YYYY-MM-DD or YYYY-MM."
+        }
+      ],
+      "exitCode": 1,
+      "lines": [
+        "Loaded 38 rows.",
+        "Line 21: CSE004: '2026-02-30' is not a real calendar date. Write it as YYYY-MM-DD or YYYY-MM.",
+        "1 row was skipped. Fix them and import again."
+      ]
+    }
+  },
+  {
+    "op": "expiring",
+    "data": {
+      "rows": [
+        {
+          "group": "EXPIRED",
+          "lotId": 33,
+          "item": "Cotton balls",
+          "lotCode": "CB1",
+          "shelf": "B1",
+          "qty": 6,
+          "expiry": "2025-12-31",
+          "daysLeft": -244,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 28,
+          "item": "Wound dressing 2x2",
+          "lotCode": "WD1",
+          "shelf": "B2",
+          "qty": 18,
+          "expiry": "2026-05-10",
+          "daysLeft": -114,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 6,
+          "item": "Saline flush",
+          "lotCode": "S77",
+          "shelf": "F1",
+          "qty": 25,
+          "expiry": "2026-05-20",
+          "daysLeft": -104,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 9,
+          "item": "Alcohol swabs",
+          "lotCode": "A9",
+          "shelf": "B1",
+          "qty": 10,
+          "expiry": "2026-06-01",
+          "daysLeft": -92,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 3,
+          "item": "Gauze pads 4x4",
+          "lotCode": "G101",
+          "shelf": "B2",
+          "qty": 40,
+          "expiry": "2026-06-30",
+          "daysLeft": -63,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 12,
+          "item": "Exam gloves M",
+          "lotCode": "GM1",
+          "shelf": "A1",
+          "qty": 12,
+          "expiry": "2026-07-01",
+          "daysLeft": -62,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 15,
+          "item": "Exam gloves L",
+          "lotCode": "GL1",
+          "shelf": "A1",
+          "qty": 10,
+          "expiry": "2026-07-02",
+          "daysLeft": -61,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 17,
+          "item": "Bandage strips",
+          "lotCode": "BS1",
+          "shelf": "B1",
+          "qty": 15,
+          "expiry": "2026-07-31",
+          "daysLeft": -32,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 22,
+          "item": "Pen needles",
+          "lotCode": "PN1",
+          "shelf": "C1",
+          "qty": 20,
+          "expiry": "2026-08-01",
+          "daysLeft": -31,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 25,
+          "item": "Rapid test kits",
+          "lotCode": "RT1",
+          "shelf": "F2",
+          "qty": 10,
+          "expiry": "2026-08-30",
+          "daysLeft": -2,
+          "cold": true
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 14,
+          "item": "Exam gloves M",
+          "lotCode": "GM3",
+          "shelf": "A1",
+          "qty": 8,
+          "expiry": "2026-08-31",
+          "daysLeft": -1,
+          "cold": false
+        },
+        {
+          "group": "SOON14",
+          "lotId": 38,
+          "item": "Face masks",
+          "lotCode": "FM1",
+          "shelf": "A1",
+          "qty": 30,
+          "expiry": "2026-09-15",
+          "daysLeft": 14,
+          "cold": false
+        }
+      ],
+      "expiredCount": 11,
+      "exitCode": 1,
+      "header": "Clinic supplies, today Sep 01, 2026",
+      "lines": [
+        "EXPIRED  Cotton balls        lot CB1   shelf B1  6   expired 244 days ago",
+        "EXPIRED  Wound dressing 2x2  lot WD1   shelf B2  18  expired 114 days ago",
+        "EXPIRED  Saline flush        lot S77   shelf F1  25  expired 104 days ago",
+        "EXPIRED  Alcohol swabs       lot A9    shelf B1  10  expired 92 days ago",
+        "EXPIRED  Gauze pads 4x4      lot G101  shelf B2  40  expired 63 days ago",
+        "EXPIRED  Exam gloves M       lot GM1   shelf A1  12  expired 62 days ago",
+        "EXPIRED  Exam gloves L       lot GL1   shelf A1  10  expired 61 days ago",
+        "EXPIRED  Bandage strips      lot BS1   shelf B1  15  expired 32 days ago",
+        "EXPIRED  Pen needles         lot PN1   shelf C1  20  expired 31 days ago",
+        "EXPIRED  Rapid test kits     lot RT1   shelf F2  10  expired 2 days ago  COLD",
+        "EXPIRED  Exam gloves M       lot GM3   shelf A1  8   expired 1 day ago",
+        "SOON14   Face masks          lot FM1   shelf A1  30  14 days left"
+      ],
+      "closing": "This list shows dates only. A supply lead decides what to do with each item."
+    }
+  },
+  {
+    "op": "expired",
+    "data": {
+      "rows": [
+        {
+          "group": "EXPIRED",
+          "lotId": 33,
+          "item": "Cotton balls",
+          "lotCode": "CB1",
+          "shelf": "B1",
+          "qty": 6,
+          "expiry": "2025-12-31",
+          "daysLeft": -244,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 28,
+          "item": "Wound dressing 2x2",
+          "lotCode": "WD1",
+          "shelf": "B2",
+          "qty": 18,
+          "expiry": "2026-05-10",
+          "daysLeft": -114,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 6,
+          "item": "Saline flush",
+          "lotCode": "S77",
+          "shelf": "F1",
+          "qty": 25,
+          "expiry": "2026-05-20",
+          "daysLeft": -104,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 9,
+          "item": "Alcohol swabs",
+          "lotCode": "A9",
+          "shelf": "B1",
+          "qty": 10,
+          "expiry": "2026-06-01",
+          "daysLeft": -92,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 3,
+          "item": "Gauze pads 4x4",
+          "lotCode": "G101",
+          "shelf": "B2",
+          "qty": 40,
+          "expiry": "2026-06-30",
+          "daysLeft": -63,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 12,
+          "item": "Exam gloves M",
+          "lotCode": "GM1",
+          "shelf": "A1",
+          "qty": 12,
+          "expiry": "2026-07-01",
+          "daysLeft": -62,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 15,
+          "item": "Exam gloves L",
+          "lotCode": "GL1",
+          "shelf": "A1",
+          "qty": 10,
+          "expiry": "2026-07-02",
+          "daysLeft": -61,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 17,
+          "item": "Bandage strips",
+          "lotCode": "BS1",
+          "shelf": "B1",
+          "qty": 15,
+          "expiry": "2026-07-31",
+          "daysLeft": -32,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 22,
+          "item": "Pen needles",
+          "lotCode": "PN1",
+          "shelf": "C1",
+          "qty": 20,
+          "expiry": "2026-08-01",
+          "daysLeft": -31,
+          "cold": false
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 25,
+          "item": "Rapid test kits",
+          "lotCode": "RT1",
+          "shelf": "F2",
+          "qty": 10,
+          "expiry": "2026-08-30",
+          "daysLeft": -2,
+          "cold": true
+        },
+        {
+          "group": "EXPIRED",
+          "lotId": 14,
+          "item": "Exam gloves M",
+          "lotCode": "GM3",
+          "shelf": "A1",
+          "qty": 8,
+          "expiry": "2026-08-31",
+          "daysLeft": -1,
+          "cold": false
+        }
+      ],
+      "expiredCount": 11,
+      "exitCode": 1,
+      "header": "Clinic supplies, today Sep 01, 2026",
+      "lines": [
+        "EXPIRED  Cotton balls        lot CB1   shelf B1  6   expired 244 days ago",
+        "EXPIRED  Wound dressing 2x2  lot WD1   shelf B2  18  expired 114 days ago",
+        "EXPIRED  Saline flush        lot S77   shelf F1  25  expired 104 days ago",
+        "EXPIRED  Alcohol swabs       lot A9    shelf B1  10  expired 92 days ago",
+        "EXPIRED  Gauze pads 4x4      lot G101  shelf B2  40  expired 63 days ago",
+        "EXPIRED  Exam gloves M       lot GM1   shelf A1  12  expired 62 days ago",
+        "EXPIRED  Exam gloves L       lot GL1   shelf A1  10  expired 61 days ago",
+        "EXPIRED  Bandage strips      lot BS1   shelf B1  15  expired 32 days ago",
+        "EXPIRED  Pen needles         lot PN1   shelf C1  20  expired 31 days ago",
+        "EXPIRED  Rapid test kits     lot RT1   shelf F2  10  expired 2 days ago  COLD",
+        "EXPIRED  Exam gloves M       lot GM3   shelf A1  8   expired 1 day ago"
+      ],
+      "closing": "This list shows dates only. A supply lead decides what to do with each item."
+    }
+  },
+  {
+    "op": "expiring",
+    "error": {
+      "code": "CSE005",
+      "message": "The windows '0' must be whole numbers like 30,60,90.",
+      "exitCode": 2
+    }
+  },
+  {
+    "op": "useFirst",
+    "data": {
+      "rows": [
+        {
+          "mark": "USE_FIRST",
+          "useSoon": true,
+          "lotId": 38,
+          "item": "Face masks",
+          "lotCode": "FM1",
+          "shelf": "A1",
+          "qty": 30,
+          "expiry": "2026-09-15",
+          "daysLeft": 14,
+          "cold": false
+        },
+        {
+          "mark": "LATER",
+          "useSoon": false,
+          "lotId": 39,
+          "item": "Face masks",
+          "lotCode": "FM2",
+          "shelf": "A1",
+          "qty": 60,
+          "expiry": "2027-10-31",
+          "daysLeft": 425,
+          "cold": false
+        },
+        {
+          "mark": "LATER",
+          "useSoon": false,
+          "lotId": 40,
+          "item": "Face masks",
+          "lotCode": "FM3",
+          "shelf": "A1",
+          "qty": 60,
+          "expiry": "2028-02-29",
+          "daysLeft": 546,
+          "cold": false
+        },
+        {
+          "mark": "USE_FIRST",
+          "useSoon": false,
+          "lotId": 1,
+          "item": "Probe covers",
+          "lotCode": "PC1",
+          "shelf": "A1",
+          "qty": 100,
+          "expiry": "2027-03-31",
+          "daysLeft": 211,
+          "cold": false
+        },
+        {
+          "mark": "LATER",
+          "useSoon": false,
+          "lotId": 2,
+          "item": "Probe covers",
+          "lotCode": "PC2",
+          "shelf": "A1",
+          "qty": 100,
+          "expiry": "2027-03-31",
+          "daysLeft": 211,
+          "cold": false
+        }
+      ],
+      "header": "Use-first list, today Sep 01, 2026",
+      "lines": [
+        "USE FIRST  Face masks    lot FM1  shelf A1  30   expires Sep 15 (14 days left)  USE SOON",
+        "LATER      Face masks    lot FM2  shelf A1  60   expires Oct 31, 2027 (425 days left)",
+        "LATER      Face masks    lot FM3  shelf A1  60   expires Feb 29, 2028 (546 days left)",
+        "USE FIRST  Probe covers  lot PC1  shelf A1  100  expires Mar 31, 2027 (211 days left)",
+        "LATER      Probe covers  lot PC2  shelf A1  100  expires Mar 31, 2027 (211 days left)"
+      ]
+    }
+  },
+  {
+    "op": "useFirst",
+    "data": {
+      "rows": [],
+      "header": "Use-first list, today Sep 01, 2026",
+      "lines": [
+        "No item on shelf Z9 has more than one lot to compare."
+      ]
+    }
+  },
+  {
+    "op": "useFirstSummary",
+    "data": {
+      "items": [
+        {
+          "item": "Alcohol swabs",
+          "lots": [
+            {
+              "lotId": 10,
+              "lotCode": "A10",
+              "expiry": "2027-01-15"
+            },
+            {
+              "lotId": 11,
+              "lotCode": "A11",
+              "expiry": "2028-03-31"
+            }
+          ]
+        },
+        {
+          "item": "Bandage strips",
+          "lots": [
+            {
+              "lotId": 18,
+              "lotCode": "BS2",
+              "expiry": "2028-02-29"
+            },
+            {
+              "lotId": 19,
+              "lotCode": "BS3",
+              "expiry": "2028-09-30"
+            }
+          ]
+        },
+        {
+          "item": "Cotton balls",
+          "lots": [
+            {
+              "lotId": 34,
+              "lotCode": "CB2",
+              "expiry": "2028-06-30"
+            },
+            {
+              "lotId": 35,
+              "lotCode": "CB3",
+              "expiry": "2029-01-31"
+            }
+          ]
+        },
+        {
+          "item": "Elastic bandage",
+          "lots": [
+            {
+              "lotId": 36,
+              "lotCode": "EB1",
+              "expiry": "2027-08-31"
+            },
+            {
+              "lotId": 37,
+              "lotCode": "EB2",
+              "expiry": "2028-05-31"
+            }
+          ]
+        },
+        {
+          "item": "Face masks",
+          "lots": [
+            {
+              "lotId": 38,
+              "lotCode": "FM1",
+              "expiry": "2026-09-15"
+            },
+            {
+              "lotId": 39,
+              "lotCode": "FM2",
+              "expiry": "2027-10-31"
+            },
+            {
+              "lotId": 40,
+              "lotCode": "FM3",
+              "expiry": "2028-02-29"
+            }
+          ]
+        },
+        {
+          "item": "Gauze pads 4x4",
+          "lots": [
+            {
+              "lotId": 4,
+              "lotCode": "G123",
+              "expiry": "2027-02-28"
+            },
+            {
+              "lotId": 5,
+              "lotCode": "G140",
+              "expiry": "2028-01-31"
+            }
+          ]
+        },
+        {
+          "item": "Pen needles",
+          "lots": [
+            {
+              "lotId": 23,
+              "lotCode": "PN2",
+              "expiry": "2027-09-30"
+            },
+            {
+              "lotId": 24,
+              "lotCode": "PN3",
+              "expiry": "2028-01-31"
+            }
+          ]
+        },
+        {
+          "item": "Probe covers",
+          "lots": [
+            {
+              "lotId": 1,
+              "lotCode": "PC1",
+              "expiry": "2027-03-31"
+            },
+            {
+              "lotId": 2,
+              "lotCode": "PC2",
+              "expiry": "2027-03-31"
+            }
+          ]
+        },
+        {
+          "item": "Rapid test kits",
+          "lots": [
+            {
+              "lotId": 26,
+              "lotCode": "RT2",
+              "expiry": "2027-04-30"
+            },
+            {
+              "lotId": 27,
+              "lotCode": "RT3",
+              "expiry": "2027-12-31"
+            }
+          ]
+        },
+        {
+          "item": "Saline flush",
+          "lots": [
+            {
+              "lotId": 7,
+              "lotCode": "S78",
+              "expiry": "2027-03-31"
+            },
+            {
+              "lotId": 8,
+              "lotCode": "S79",
+              "expiry": "2027-11-30"
+            }
+          ]
+        },
+        {
+          "item": "Sterile water",
+          "lots": [
+            {
+              "lotId": 31,
+              "lotCode": "SW1",
+              "expiry": "2026-12-15"
+            },
+            {
+              "lotId": 32,
+              "lotCode": "SW2",
+              "expiry": "2027-02-28"
+            }
+          ]
+        },
+        {
+          "item": "Tongue depressors",
+          "lots": [
+            {
+              "lotId": 20,
+              "lotCode": "TD1",
+              "expiry": null
+            },
+            {
+              "lotId": 21,
+              "lotCode": "TD2",
+              "expiry": null
+            }
+          ]
+        },
+        {
+          "item": "Wound dressing 2x2",
+          "lots": [
+            {
+              "lotId": 29,
+              "lotCode": "WD2",
+              "expiry": "2027-12-31"
+            },
+            {
+              "lotId": 30,
+              "lotCode": "WD3",
+              "expiry": "2028-03-31"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        "USE FIRST  Alcohol swabs: lot A10 (Jan 15, 2027) before lot A11 (Mar 31, 2028)",
+        "USE FIRST  Bandage strips: lot BS2 (Feb 29, 2028) before lot BS3 (Sep 30, 2028)",
+        "USE FIRST  Cotton balls: lot CB2 (Jun 30, 2028) before lot CB3 (Jan 31, 2029)",
+        "USE FIRST  Elastic bandage: lot EB1 (Aug 31, 2027) before lot EB2 (May 31, 2028)",
+        "USE FIRST  Face masks: lot FM1 (Sep 15) before lot FM2 (Oct 31, 2027) before lot FM3 (Feb 29, 2028)",
+        "USE FIRST  Gauze pads 4x4: lot G123 (Feb 28, 2027) before lot G140 (Jan 31, 2028)",
+        "USE FIRST  Pen needles: lot PN2 (Sep 30, 2027) before lot PN3 (Jan 31, 2028)",
+        "USE FIRST  Probe covers: lot PC1 (Mar 31, 2027) before lot PC2 (Mar 31, 2027)",
+        "USE FIRST  Rapid test kits: lot RT2 (Apr 30, 2027) before lot RT3 (Dec 31, 2027)",
+        "USE FIRST  Saline flush: lot S78 (Mar 31, 2027) before lot S79 (Nov 30, 2027)",
+        "USE FIRST  Sterile water: lot SW1 (Dec 15) before lot SW2 (Feb 28, 2027)",
+        "USE FIRST  Tongue depressors: lot TD1 (no expiry) before lot TD2 (no expiry)",
+        "USE FIRST  Wound dressing 2x2: lot WD2 (Dec 31, 2027) before lot WD3 (Mar 31, 2028)"
+      ]
+    }
+  },
+  {
+    "op": "useStock",
+    "data": {
+      "taken": [
+        {
+          "lotId": 13,
+          "lotCode": "GM2",
+          "qty": 9,
+          "expiry": "2027-06-30",
+          "shelf": "A1"
+        }
+      ],
+      "expiredSkipped": 2,
+      "usable": 50,
+      "short": false,
+      "exitCode": 0,
+      "lines": [
+        "CSE001: 2 lots are expired and were not used.",
+        "Took 9 from lot GM2 (id 13, Jun 30, 2027, shelf A1)."
+      ]
+    }
+  }
+]

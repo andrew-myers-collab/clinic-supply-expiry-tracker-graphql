@@ -1,0 +1,278 @@
+"""
+Supply lots with expiry dates for a small clinic. This API tracks dates only.
+It gives no clinical advice. Dates are ISO text, "YYYY-MM-DD". "Today" comes
+from the caller (the --today option), so every answer can be repeated.
+
+A broken rule gives a GraphQL error with extensions.code = the rule ID
+(CSE003 to CSE014) and extensions.exitCode = the exit code of the original tool.
+"""
+type Query {
+  "Lots that are expired, expire today, or expire inside a window. Same as the `expiring` command."
+  expiring(
+    "Day windows. The smallest window that fits a lot is its group. Default 30, 60, 90."
+    windows: [Int!] = [30, 60, 90]
+  ): ExpiryReport!
+
+  "Expired lots with stock only. Same as the `expired` command."
+  expired: ExpiryReport!
+
+  "Items with more than one lot in date, in first-expired-first-out order, sorted by shelf."
+  useFirst(
+    "Show one shelf only (letter case and outer spaces are ignored). The marks still compare lots on every shelf."
+    shelf: String
+  ): UseFirstReport!
+
+  "One line per item: the lot to use before the next lot. The demo prints this."
+  useFirstSummary: UseFirstSummary!
+
+  "Total quantity and lots per item, and the check that lot quantities match the move log."
+  stock: StockReport!
+
+  "All lots with stock as CSV text with the columns name,lot,expiry,qty,shelf,cold,unit. Same as `export`."
+  exportCsv: String!
+}
+
+"Write commands. Each one saves the store only when no rule fails."
+type Mutation {
+  "Record a lot that arrived. Same item, lot code, and expiry adds to the existing lot."
+  addLot(
+    "The lot to add."
+    input: AddLotInput!
+  ): AddLotResult!
+
+  "Take stock first-expired-first-out. Expired lots are never used. A shortage takes nothing."
+  useStock(
+    "Item name. Letter case and extra spaces are ignored."
+    item: String!
+    "Quantity to take, a whole number above 0 (else CSE005)."
+    qty: Int!
+  ): UseResult!
+
+  "Remove all stock of one lot."
+  discardLot(
+    "The lot id that `stock` shows."
+    lotId: Int!
+    "Why the lot goes. Optional only for an expired lot, where it becomes 'expired' (else CSE003)."
+    reason: String
+  ): DiscardResult!
+
+  "Load lots from CSV text. Bad rows are reported with their line number; other rows still load."
+  importCsv(
+    "CSV text with the header name,lot,expiry,qty,shelf,cold,unit (any order, any letter case)."
+    csv: String!
+    "Accept expiry dates more than 15 years away."
+    confirmFar: Boolean = false
+  ): ImportResult!
+}
+
+"The fields of a new lot."
+input AddLotInput {
+  "Item name. Letter case is ignored when it matches an existing item."
+  item: String!
+  "YYYY-MM-DD, YYYY-MM (the last day of that month), or none."
+  expiry: String!
+  "Quantity received, a whole number above 0."
+  qty: Int!
+  "Lot code from the label."
+  lot: String = ""
+  "Shelf code, for example B2."
+  shelf: String = ""
+  "Refrigeration flag. Information only."
+  cold: Boolean = false
+  "Unit for a new item. Default each."
+  unit: String = ""
+  "Accept an expiry date more than 15 years away (else CSE006)."
+  confirmFar: Boolean = false
+}
+
+"The first-expired-first-out mark of a lot."
+enum UseFirstMark {
+  "The lot of this item to use first."
+  USE_FIRST
+  "A lot to use after the earlier ones."
+  LATER
+}
+
+"One lot in a report."
+type LotRow {
+  "Report group: EXPIRED, TODAY, or SOON<n>. Empty outside the expiry reports."
+  group: String
+  "Lot id."
+  lotId: Int!
+  "Item name."
+  item: String!
+  "Lot code, can be empty."
+  lotCode: String!
+  "Shelf code, can be empty."
+  shelf: String!
+  "Quantity in the lot."
+  qty: Int!
+  "Expiry date, or null for no expiry."
+  expiry: String
+  "Expiry date minus today in calendar days, or null for no expiry."
+  daysLeft: Int
+  "Refrigeration flag."
+  cold: Boolean!
+  "Use-first mark. Only in the use-first report."
+  mark: UseFirstMark
+  "True when the lot has 30 days or less left. Only in the use-first report."
+  useSoon: Boolean
+}
+
+"The expiry report."
+type ExpiryReport {
+  "Rows in print order: by group, then expiry, item name, and lot code."
+  rows: [LotRow!]!
+  "Number of expired lots with stock."
+  expiredCount: Int!
+  "1 when expired stock was found, else 0."
+  exitCode: Int!
+  "Title line with today's date."
+  header: String!
+  "Report lines as the original tool prints them."
+  lines: [String!]!
+  "Reminder line that a person decides."
+  closing: String!
+}
+
+"The use-first report."
+type UseFirstReport {
+  "Rows sorted by shelf, then item, then first-expired-first-out position."
+  rows: [LotRow!]!
+  "Title line with today's date."
+  header: String!
+  "Report lines as the original tool prints them."
+  lines: [String!]!
+}
+
+"Use-first order per item."
+type UseFirstSummary {
+  "Items in name order."
+  items: [SummaryItem!]!
+  "One text line per item."
+  lines: [String!]!
+}
+
+"The lots of one item in the order to use them."
+type SummaryItem {
+  "Item name."
+  item: String!
+  "Lots in date, first-expired-first-out."
+  lots: [LotRef!]!
+}
+
+"A short lot reference."
+type LotRef {
+  "Lot id."
+  lotId: Int!
+  "Lot code."
+  lotCode: String!
+  "Expiry date, or null for no expiry."
+  expiry: String
+  "Quantity in the lot. Only in stock and use results."
+  qty: Int
+  "Shelf code. Only in stock and use results."
+  shelf: String
+  "Refrigeration flag. Only in stock results."
+  cold: Boolean
+}
+
+"The stock report."
+type StockReport {
+  "Items in name order. An item whose lots are all empty shows 0."
+  items: [StockItem!]!
+  "Sum of all lot quantities."
+  totalQty: Int!
+  "Sum of all move quantities. Equals totalQty when the log is whole."
+  moveTotal: Int!
+  "Number of lots whose quantity differs from the sum of their moves."
+  mismatchedLots: Int!
+  "True when the move log matches the lot quantities (else the CSE010 line)."
+  consistent: Boolean!
+  "1 when the check fails, else 0."
+  exitCode: Int!
+  "Report lines as the original tool prints them."
+  lines: [String!]!
+}
+
+"Stock of one item."
+type StockItem {
+  "Item name."
+  name: String!
+  "Unit, for example box."
+  unit: String!
+  "Total quantity."
+  total: Int!
+  "Number of lots with stock."
+  lotCount: Int!
+  "Lots with stock, first-expired-first-out."
+  lots: [LotRef!]!
+}
+
+"Result of addLot."
+type AddLotResult {
+  "Id of the new or existing lot."
+  lotId: Int!
+  "True when the quantity went to an existing lot."
+  merged: Boolean!
+  "True when the lot is already expired."
+  alreadyExpired: Boolean!
+  "Message lines as the original tool prints them."
+  lines: [String!]!
+}
+
+"Result of useStock."
+type UseResult {
+  "Quantity taken from each lot, in the order taken. Empty when short."
+  taken: [LotRef!]!
+  "Expired lots with stock that were left alone (CSE001)."
+  expiredSkipped: Int!
+  "Stock in lots that are in date."
+  usable: Int!
+  "True when the stock in date is less than the quantity asked for (CSE002)."
+  short: Boolean!
+  "1 when short, else 0."
+  exitCode: Int!
+  "Message lines as the original tool prints them."
+  lines: [String!]!
+}
+
+"Result of discardLot."
+type DiscardResult {
+  "Lot id."
+  lotId: Int!
+  "Item name."
+  item: String!
+  "Lot code."
+  lotCode: String!
+  "Quantity removed."
+  qty: Int!
+  "Reason written to the move log."
+  reason: String!
+  "Message lines as the original tool prints them."
+  lines: [String!]!
+}
+
+"Result of importCsv."
+type ImportResult {
+  "Rows loaded."
+  loaded: Int!
+  "Rows skipped because of an error."
+  skipped: Int!
+  "One entry per skipped row."
+  errors: [RowError!]!
+  "1 when a row was skipped, else 0."
+  exitCode: Int!
+  "Message lines as the original tool prints them."
+  lines: [String!]!
+}
+
+"A CSV row that did not load."
+type RowError {
+  "Physical line number in the file (the header is line 1)."
+  line: Int!
+  "Rule ID, for example CSE004."
+  code: String!
+  "What is wrong and how to fix it."
+  message: String!
+}

@@ -1,0 +1,6 @@
+query Stock {
+  stock {
+    items { name unit total lotCount lots { lotId lotCode shelf qty expiry cold } }
+    totalQty moveTotal mismatchedLots consistent exitCode lines
+  }
+}

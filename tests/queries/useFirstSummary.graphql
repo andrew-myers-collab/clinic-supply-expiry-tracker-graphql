@@ -1,0 +1,6 @@
+query Summary {
+  useFirstSummary {
+    items { item lots { lotId lotCode expiry } }
+    lines
+  }
+}

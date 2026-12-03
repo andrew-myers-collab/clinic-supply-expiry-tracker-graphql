@@ -1,0 +1,242 @@
+[
+  {
+    "op": "expiring",
+    "data": {
+      "rows": [],
+      "expiredCount": 0,
+      "exitCode": 0,
+      "header": "Clinic supplies, today Jun 01, 2026",
+      "lines": [
+        "Nothing is expired or expiring within 90 days."
+      ],
+      "closing": "This list shows dates only. A supply lead decides what to do with each item."
+    }
+  },
+  {
+    "op": "expired",
+    "data": {
+      "rows": [],
+      "expiredCount": 0,
+      "exitCode": 0,
+      "header": "Clinic supplies, today Jun 01, 2026",
+      "lines": [
+        "Nothing is expired."
+      ],
+      "closing": "This list shows dates only. A supply lead decides what to do with each item."
+    }
+  },
+  {
+    "op": "useFirst",
+    "data": {
+      "rows": [],
+      "header": "Use-first list, today Jun 01, 2026",
+      "lines": [
+        "No item has more than one lot to compare."
+      ]
+    }
+  },
+  {
+    "op": "stock",
+    "data": {
+      "items": [],
+      "totalQty": 0,
+      "moveTotal": 0,
+      "mismatchedLots": 0,
+      "consistent": true,
+      "exitCode": 0,
+      "lines": [
+        "Total in stock: 0.",
+        "Check: the move log matches the lot quantities."
+      ]
+    }
+  },
+  {
+    "op": "importCsv",
+    "error": {
+      "code": "CSE014",
+      "message": "The file has no column named: qty, shelf, cold, unit. The columns are: name,lot,expiry,qty,shelf,cold,unit.",
+      "exitCode": 2
+    }
+  },
+  {
+    "op": "importCsv",
+    "error": {
+      "code": "CSE014",
+      "message": "The file has no column named: name, lot, expiry, qty, shelf, cold, unit. The columns are: name,lot,expiry,qty,shelf,cold,unit.",
+      "exitCode": 2
+    }
+  },
+  {
+    "op": "importCsv",
+    "data": {
+      "loaded": 5,
+      "skipped": 5,
+      "errors": [
+        {
+          "line": 7,
+          "code": "CSE004",
+          "message": "'2026-02-29' is not a real calendar date. Write it as YYYY-MM-DD or YYYY-MM."
+        },
+        {
+          "line": 8,
+          "code": "CSE011",
+          "message": "The cold value 'maybe' must be yes or no."
+        },
+        {
+          "line": 9,
+          "code": "CSE005",
+          "message": "The quantity 'x' must be a whole number greater than 0."
+        },
+        {
+          "line": 10,
+          "code": "CSE006",
+          "message": "The expiry date 2045-01-01 is more than 15 years away. Check for a typing error. Add --confirm-far if the date is right."
+        },
+        {
+          "line": 13,
+          "code": "CSE005",
+          "message": "The quantity '' must be a whole number greater than 0."
+        }
+      ],
+      "exitCode": 1,
+      "lines": [
+        "Loaded 5 rows.",
+        "Line 7: CSE004: '2026-02-29' is not a real calendar date. Write it as YYYY-MM-DD or YYYY-MM.",
+        "Line 8: CSE011: The cold value 'maybe' must be yes or no.",
+        "Line 9: CSE005: The quantity 'x' must be a whole number greater than 0.",
+        "Line 10: CSE006: The expiry date 2045-01-01 is more than 15 years away. Check for a typing error. Add --confirm-far if the date is right.",
+        "Line 13: CSE005: The quantity '' must be a whole number greater than 0.",
+        "5 rows were skipped. Fix them and import again."
+      ]
+    }
+  },
+  {
+    "op": "stock",
+    "data": {
+      "items": [
+        {
+          "name": "Gauze",
+          "unit": "box",
+          "total": 15,
+          "lotCount": 1,
+          "lots": [
+            {
+              "lotId": 1,
+              "lotCode": "G1",
+              "shelf": "B2",
+              "qty": 15,
+              "expiry": "2027-01-31",
+              "cold": true
+            }
+          ]
+        },
+        {
+          "name": "Note \"A\" line two",
+          "unit": "box",
+          "total": 2,
+          "lotCount": 1,
+          "lots": [
+            {
+              "lotId": 3,
+              "lotCode": "N1",
+              "shelf": "B1",
+              "qty": 2,
+              "expiry": "2026-05-01",
+              "cold": false
+            }
+          ]
+        },
+        {
+          "name": "Swabs, large",
+          "unit": "each",
+          "total": 4,
+          "lotCount": 1,
+          "lots": [
+            {
+              "lotId": 2,
+              "lotCode": "S1",
+              "shelf": "B1",
+              "qty": 4,
+              "expiry": null,
+              "cold": true
+            }
+          ]
+        },
+        {
+          "name": "Tape",
+          "unit": "roll",
+          "total": 3,
+          "lotCount": 1,
+          "lots": [
+            {
+              "lotId": 4,
+              "lotCode": "T1",
+              "shelf": "B3",
+              "qty": 3,
+              "expiry": "2026-07-15",
+              "cold": false
+            }
+          ]
+        }
+      ],
+      "totalQty": 24,
+      "moveTotal": 24,
+      "mismatchedLots": 0,
+      "consistent": true,
+      "exitCode": 0,
+      "lines": [
+        "Gauze: 15 box, 1 lot",
+        "  id 1  lot G1  shelf B2  qty 15  expires Jan 31, 2027 (244 days left)  COLD",
+        "Note \"A\" line two: 2 box, 1 lot",
+        "  id 3  lot N1  shelf B1  qty 2  expires May 1 (expired 31 days ago)",
+        "Swabs, large: 4 each, 1 lot",
+        "  id 2  lot S1  shelf B1  qty 4  no expiry  COLD",
+        "Tape: 3 roll, 1 lot",
+        "  id 4  lot T1  shelf B3  qty 3  expires Jul 15 (44 days left)",
+        "Total in stock: 24.",
+        "Check: the move log matches the lot quantities."
+      ]
+    }
+  },
+  {
+    "op": "expiring",
+    "data": {
+      "rows": [
+        {
+          "group": "EXPIRED",
+          "lotId": 3,
+          "item": "Note \"A\" line two",
+          "lotCode": "N1",
+          "shelf": "B1",
+          "qty": 2,
+          "expiry": "2026-05-01",
+          "daysLeft": -31,
+          "cold": false
+        },
+        {
+          "group": "SOON60",
+          "lotId": 4,
+          "item": "Tape",
+          "lotCode": "T1",
+          "shelf": "B3",
+          "qty": 3,
+          "expiry": "2026-07-15",
+          "daysLeft": 44,
+          "cold": false
+        }
+      ],
+      "expiredCount": 1,
+      "exitCode": 1,
+      "header": "Clinic supplies, today Jun 01, 2026",
+      "lines": [
+        "EXPIRED  Note \"A\" line two  lot N1  shelf B1  2  expired 31 days ago",
+        "SOON60   Tape               lot T1  shelf B3  3  44 days left"
+      ],
+      "closing": "This list shows dates only. A supply lead decides what to do with each item."
+    }
+  },
+  {
+    "op": "exportCsv",
+    "data": "name,lot,expiry,qty,shelf,cold,unit\r\nGauze,G1,2027-01-31,15,B2,yes,box\r\n\"Swabs, large\",S1,none,4,B1,yes,each\r\n\"Note \"\"A\"\" line two\",N1,2026-05-01,2,B1,no,box\r\nTape,T1,2026-07-15,3,B3,no,roll\r\n"
+  }
+]

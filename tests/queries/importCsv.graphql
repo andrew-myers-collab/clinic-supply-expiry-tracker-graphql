@@ -1,0 +1,5 @@
+mutation Import($csv: String!, $confirmFar: Boolean) {
+  importCsv(csv: $csv, confirmFar: $confirmFar) {
+    loaded skipped errors { line code message } exitCode lines
+  }
+}

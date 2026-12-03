@@ -1,0 +1,3 @@
+mutation Discard($lotId: Int!, $reason: String) {
+  discardLot(lotId: $lotId, reason: $reason) { lotId item lotCode qty reason lines }
+}

@@ -1,0 +1,6 @@
+query Expiring($windows: [Int!]) {
+  expiring(windows: $windows) {
+    rows { group lotId item lotCode shelf qty expiry daysLeft cold }
+    expiredCount exitCode header lines closing
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "clinic-supply-expiry-tracker-graphql",
+  "version": "1.0.0",
+  "description": "GraphQL port of clinic-supply-expiry-tracker: supply lots, expiry dates, first-expired-first-out.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/demo.js"
+  },
+  "dependencies": {
+    "graphql": "17.1.0"
+  }
+}

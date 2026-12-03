@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Probe covers",
+      "unit": "box"
+    }
+  ],
+  "lots": [
+    {
+      "id": 1,
+      "itemId": 1,
+      "lotCode": "PC1",
+      "expiry": "2027-03-31",
+      "received": "2026-03-01",
+      "qty": 100,
+      "shelf": "A1",
+      "cold": false
+    },
+    {
+      "id": 2,
+      "itemId": 1,
+      "lotCode": "PC2",
+      "expiry": "2027-03-31",
+      "received": "2026-04-15",
+      "qty": 100,
+      "shelf": "A1",
+      "cold": false
+    }
+  ],
+  "moves": [
+    {
+      "id": 1,
+      "date": "2026-06-01",
+      "lotId": 1,
+      "delta": 100,
+      "kind": "receive",
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "date": "2026-06-01",
+      "lotId": 2,
+      "delta": 100,
+      "kind": "receive",
+      "reason": ""
+    }
+  ]
+}

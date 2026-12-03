@@ -1,0 +1,50 @@
+{
+  "today": "2026-06-01",
+  "seed": null,
+  "steps": [
+    {
+      "op": "expiring"
+    },
+    {
+      "op": "expired"
+    },
+    {
+      "op": "useFirst"
+    },
+    {
+      "op": "stock"
+    },
+    {
+      "op": "importCsv",
+      "args": {
+        "csv": "name,lot,expiry\nGauze,G1,2027-01-01\n"
+      }
+    },
+    {
+      "op": "importCsv",
+      "args": {
+        "csv": ""
+      }
+    },
+    {
+      "op": "importCsv",
+      "args": {
+        "csv": "﻿ Name ,LOT,Expiry,QTY,shelf,Cold,unit\r\nGauze,G1,2027-01,10,B2,yes,box\r\n\r\n,,,,,,\r\nGauze,G1,2027-01-31,5,A1,no,each\r\n\"Swabs, large\",S1,none,4,B1,Y,\r\nSwabs,S2,2026-02-29,4,B1,no,box\r\nSwabs,S3,2026-05-01,4,B1,maybe,box\r\nSwabs,S4,2026-05-01,x,B1,no,box\r\nSwabs,S5,2045-01-01,4,B1,no,box\r\n\"Note \"\"A\"\"\nline two\",N1,2026-05-01,2,B1,0,box\r\nShort row,R1\r\nTape,T1,2026-07-15,3,B3,no,roll\n"
+      }
+    },
+    {
+      "op": "stock"
+    },
+    {
+      "op": "expiring",
+      "args": {
+        "windows": [
+          60
+        ]
+      }
+    },
+    {
+      "op": "exportCsv"
+    }
+  ]
+}

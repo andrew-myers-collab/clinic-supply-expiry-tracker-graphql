@@ -1,0 +1,6 @@
+mutation UseStock($item: String!, $qty: Int!) {
+  useStock(item: $item, qty: $qty) {
+    taken { lotId lotCode qty expiry shelf }
+    expiredSkipped usable short exitCode lines
+  }
+}

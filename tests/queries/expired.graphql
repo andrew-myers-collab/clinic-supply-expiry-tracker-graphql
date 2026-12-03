@@ -1,0 +1,6 @@
+query Expired {
+  expired {
+    rows { group lotId item lotCode shelf qty expiry daysLeft cold }
+    expiredCount exitCode header lines closing
+  }
+}

@@ -1,0 +1,151 @@
+[
+  {
+    "op": "addLot",
+    "data": {
+      "lotId": 1,
+      "merged": false,
+      "alreadyExpired": false,
+      "lines": [
+        "Added a new lot: 1 of Gauze. Lot id 1."
+      ]
+    }
+  },
+  {
+    "op": "addLot",
+    "error": {
+      "code": "CSE006",
+      "message": "The expiry date 2043-03-01 is more than 15 years away. Check for a typing error. Add --confirm-far if the date is right.",
+      "exitCode": 2
+    }
+  },
+  {
+    "op": "addLot",
+    "data": {
+      "lotId": 2,
+      "merged": false,
+      "alreadyExpired": false,
+      "lines": [
+        "Added a new lot: 2 of Gauze. Lot id 2."
+      ]
+    }
+  },
+  {
+    "op": "addLot",
+    "data": {
+      "lotId": 3,
+      "merged": false,
+      "alreadyExpired": true,
+      "lines": [
+        "Added a new lot: 2 of Gauze. Lot id 3.",
+        "Note: this lot is already expired."
+      ]
+    }
+  },
+  {
+    "op": "addLot",
+    "error": {
+      "code": "CSE004",
+      "message": "'0000-01-01' is not a real calendar date. Write it as YYYY-MM-DD or YYYY-MM.",
+      "exitCode": 2
+    }
+  },
+  {
+    "op": "useStock",
+    "data": {
+      "taken": [
+        {
+          "lotId": 2,
+          "lotCode": "L2",
+          "qty": 2,
+          "expiry": "2028-02-29",
+          "shelf": ""
+        },
+        {
+          "lotId": 1,
+          "lotCode": "",
+          "qty": 1,
+          "expiry": "2043-02-28",
+          "shelf": ""
+        }
+      ],
+      "expiredSkipped": 1,
+      "usable": 3,
+      "short": false,
+      "exitCode": 0,
+      "lines": [
+        "CSE001: 1 lot is expired and was not used.",
+        "Took 2 from lot L2 (id 2, Feb 29, shelf -).",
+        "Took 1 from lot - (id 1, Feb 28, 2043, shelf -)."
+      ]
+    }
+  },
+  {
+    "op": "stock",
+    "data": {
+      "items": [
+        {
+          "name": "Gauze",
+          "unit": "each",
+          "total": 2,
+          "lotCount": 1,
+          "lots": [
+            {
+              "lotId": 3,
+              "lotCode": "L1",
+              "shelf": "",
+              "qty": 2,
+              "expiry": "2028-02-28",
+              "cold": false
+            }
+          ]
+        }
+      ],
+      "totalQty": 2,
+      "moveTotal": 2,
+      "mismatchedLots": 0,
+      "consistent": true,
+      "exitCode": 0,
+      "lines": [
+        "Gauze: 2 each, 1 lot",
+        "  id 3  lot L1  shelf -  qty 2  expires Feb 28 (expired 1 day ago)",
+        "Total in stock: 2.",
+        "Check: the move log matches the lot quantities."
+      ]
+    }
+  },
+  {
+    "op": "useFirst",
+    "data": {
+      "rows": [],
+      "header": "Use-first list, today Feb 29, 2028",
+      "lines": [
+        "No item has more than one lot to compare."
+      ]
+    }
+  },
+  {
+    "op": "expiring",
+    "data": {
+      "rows": [
+        {
+          "group": "EXPIRED",
+          "lotId": 3,
+          "item": "Gauze",
+          "lotCode": "L1",
+          "shelf": "",
+          "qty": 2,
+          "expiry": "2028-02-28",
+          "daysLeft": -1,
+          "cold": false
+        }
+      ],
+      "expiredCount": 1,
+      "exitCode": 1,
+      "header": "Clinic supplies, today Feb 29, 2028",
+      "lines": [
+        "EXPIRED  Gauze  lot L1  shelf -  2  expired 1 day ago"
+      ],
+      "closing": "This list shows dates only. A supply lead decides what to do with each item."
+    }
+  }
+]

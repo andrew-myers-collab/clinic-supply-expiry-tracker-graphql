@@ -1,0 +1,7 @@
+mutation AddLot($item: String!, $expiry: String!, $qty: Int!, $lot: String, $shelf: String,
+  $cold: Boolean, $unit: String, $confirmFar: Boolean) {
+  addLot(input: { item: $item, expiry: $expiry, qty: $qty, lot: $lot, shelf: $shelf,
+    cold: $cold, unit: $unit, confirmFar: $confirmFar }) {
+    lotId merged alreadyExpired lines
+  }
+}

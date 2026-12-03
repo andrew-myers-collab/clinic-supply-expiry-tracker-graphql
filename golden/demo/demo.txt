@@ -1,0 +1,32 @@
+Clinic supplies, today Jun 01, 2026
+Demo Free Clinic. All data is synthetic.
+Import: 38 rows loaded, 1 skipped.
+  Line 21: CSE004: '2026-02-30' is not a real calendar date. Write it as YYYY-MM-DD or YYYY-MM.
+
+EXPIRED  Cotton balls        lot CB1   shelf B1  6   expired 152 days ago
+EXPIRED  Wound dressing 2x2  lot WD1   shelf B2  18  expired 22 days ago
+EXPIRED  Saline flush        lot S77   shelf F1  25  expired 12 days ago
+TODAY    Alcohol swabs       lot A9    shelf B1  10  expires today
+SOON30   Gauze pads 4x4      lot G101  shelf B2  40  29 days left
+SOON30   Exam gloves M       lot GM1   shelf A1  12  30 days left
+SOON60   Exam gloves L       lot GL1   shelf A1  10  31 days left
+SOON60   Bandage strips      lot BS1   shelf B1  15  60 days left
+SOON90   Pen needles         lot PN1   shelf C1  20  61 days left
+SOON90   Rapid test kits     lot RT1   shelf F2  10  90 days left  COLD
+
+USE FIRST  Alcohol swabs: lot A9 (Jun 1) before lot A10 (Jan 15, 2027) before lot A11 (Mar 31, 2028)
+USE FIRST  Bandage strips: lot BS1 (Jul 31) before lot BS2 (Feb 29, 2028) before lot BS3 (Sep 30, 2028)
+USE FIRST  Cotton balls: lot CB2 (Jun 30, 2028) before lot CB3 (Jan 31, 2029)
+USE FIRST  Elastic bandage: lot EB1 (Aug 31, 2027) before lot EB2 (May 31, 2028)
+USE FIRST  Exam gloves L: lot GL1 (Jul 2) before lot GL2 (May 31, 2027)
+USE FIRST  Exam gloves M: lot GM1 (Jul 1) before lot GM3 (Aug 31) before lot GM2 (Jun 30, 2027)
+USE FIRST  Face masks: lot FM1 (Sep 15) before lot FM2 (Oct 31, 2027) before lot FM3 (Feb 29, 2028)
+USE FIRST  Gauze pads 4x4: lot G101 (Jun 30) before lot G123 (Feb 28, 2027) before lot G140 (Jan 31, 2028)
+USE FIRST  Pen needles: lot PN1 (Aug 1) before lot PN2 (Sep 30, 2027) before lot PN3 (Jan 31, 2028)
+USE FIRST  Probe covers: lot PC1 (Mar 31, 2027) before lot PC2 (Mar 31, 2027)
+USE FIRST  Rapid test kits: lot RT1 (Aug 30) before lot RT2 (Apr 30, 2027) before lot RT3 (Dec 31, 2027)
+USE FIRST  Saline flush: lot S78 (Mar 31, 2027) before lot S79 (Nov 30, 2027)
+USE FIRST  Sterile water: lot SW1 (Dec 15) before lot SW2 (Feb 28, 2027)
+USE FIRST  Tongue depressors: lot TD1 (no expiry) before lot TD2 (no expiry)
+USE FIRST  Wound dressing 2x2: lot WD2 (Dec 31, 2027) before lot WD3 (Mar 31, 2028)
+This list shows dates only. A supply lead decides what to do with each item.

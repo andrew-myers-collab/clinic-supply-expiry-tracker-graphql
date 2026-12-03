@@ -1,0 +1,40 @@
+name,lot,expiry,qty,shelf,cold,unit
+Gauze pads 4x4,G101,2026-06,40,B2,no,box
+Gauze pads 4x4,G123,2027-02-28,40,B2,no,box
+Gauze pads 4x4,G140,2028-01-31,30,B2,no,box
+Saline flush,S77,2026-05-20,25,F1,no,each
+Saline flush,S78,2027-03-31,30,F1,no,each
+Saline flush,S79,2027-11-30,30,F1,no,each
+Alcohol swabs,A9,2026-06-01,10,B1,no,box
+Alcohol swabs,A10,2027-01-15,20,B1,no,box
+Alcohol swabs,A11,2028-03-31,20,B1,no,box
+Exam gloves M,GM1,2026-07-01,12,A1,no,box
+Exam gloves M,GM2,2027-06-30,50,A1,no,box
+Exam gloves M,GM3,2026-08-31,8,A1,no,box
+Exam gloves L,GL1,2026-07-02,10,A1,no,box
+Exam gloves L,GL2,2027-05-31,40,A1,no,box
+Bandage strips,BS1,2026-07-31,15,B1,no,box
+Bandage strips,BS2,2028-02-29,30,B1,no,box
+Bandage strips,BS3,2028-09-30,30,B1,no,box
+Tongue depressors,TD1,none,200,B2,no,box
+Tongue depressors,TD2,none,150,B2,no,box
+Broken row,X1,2026-02-30,5,A1,no,each
+Pen needles,PN1,2026-08-01,20,C1,no,box
+Pen needles,PN2,2027-09-30,25,C1,no,box
+Pen needles,PN3,2028-01-31,25,C1,no,box
+Rapid test kits,RT1,2026-08-30,10,F2,yes,kit
+Rapid test kits,RT2,2027-04-30,14,F2,yes,kit
+Rapid test kits,RT3,2027-12-31,14,F2,yes,kit
+Wound dressing 2x2,WD1,2026-05-10,18,B2,no,box
+Wound dressing 2x2,WD2,2027-12-31,22,B2,no,box
+Wound dressing 2x2,WD3,2028-03-31,22,B2,no,box
+Sterile water,SW1,2026-12-15,24,F1,no,each
+Sterile water,SW2,2027-02-28,24,F1,no,each
+Cotton balls,CB1,2025-12-31,6,B1,no,bag
+Cotton balls,CB2,2028-06-30,30,B1,no,bag
+Cotton balls,CB3,2029-01-31,30,B1,no,bag
+Elastic bandage,EB1,2027-08-31,20,C1,no,each
+Elastic bandage,EB2,2028-05-31,20,C1,no,each
+Face masks,FM1,2026-09-15,30,A1,no,box
+Face masks,FM2,2027-10-31,60,A1,no,box
+Face masks,FM3,2028-02-29,60,A1,no,box

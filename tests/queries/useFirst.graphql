@@ -1,0 +1,6 @@
+query UseFirst($shelf: String) {
+  useFirst(shelf: $shelf) {
+    rows { mark useSoon lotId item lotCode shelf qty expiry daysLeft cold }
+    header lines
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "today": "2028-02-29",
+  "seed": null,
+  "steps": [
+    {
+      "op": "addLot",
+      "args": {
+        "item": "Gauze",
+        "expiry": "2043-02-28",
+        "qty": 1
+      }
+    },
+    {
+      "op": "addLot",
+      "args": {
+        "item": "Gauze",
+        "expiry": "2043-03-01",
+        "qty": 1
+      }
+    },
+    {
+      "op": "addLot",
+      "args": {
+        "item": "Gauze",
+        "expiry": "2028-02",
+        "qty": 2,
+        "lot": "L2"
+      }
+    },
+    {
+      "op": "addLot",
+      "args": {
+        "item": "Gauze",
+        "expiry": "2028-02-28",
+        "qty": 2,
+        "lot": "L1"
+      }
+    },
+    {
+      "op": "addLot",
+      "args": {
+        "item": "Gauze",
+        "expiry": "0000-01-01",
+        "qty": 1
+      }
+    },
+    {
+      "op": "useStock",
+      "args": {
+        "item": "gauze",
+        "qty": 3
+      }
+    },
+    {
+      "op": "stock"
+    },
+    {
+      "op": "useFirst"
+    },
+    {
+      "op": "expiring"
+    }
+  ]
+}
